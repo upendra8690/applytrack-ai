@@ -171,18 +171,20 @@ function BoardCard({ card, onMove }) {
         <div className="min-w-0 flex-1">
           <Link
             to={`/applications/${id}/edit`}
-            className="block truncate text-sm font-semibold text-slate-900 hover:text-brand-600 dark:text-white dark:hover:text-brand-300"
+            title={card.jobTitle}
+            className="line-clamp-2 text-sm leading-snug font-semibold break-words text-slate-900 hover:text-brand-600 dark:text-white dark:hover:text-brand-300"
           >
             {card.jobTitle}
           </Link>
-          <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-slate-500 dark:text-slate-400">
+          {/* The ellipsis goes on an inner span: "truncate" has no effect on the text of a flex container. */}
+          <p className="mt-1 flex min-w-0 items-center gap-1 text-xs text-slate-500 dark:text-slate-400" title={card.companyName}>
             <Building2 className="h-3 w-3 shrink-0" aria-hidden="true" />
-            {card.companyName}
+            <span className="truncate">{card.companyName}</span>
           </p>
           {card.location && (
-            <p className="mt-0.5 flex items-center gap-1 truncate text-xs text-slate-500 dark:text-slate-400">
+            <p className="mt-0.5 flex min-w-0 items-center gap-1 text-xs text-slate-500 dark:text-slate-400" title={card.location}>
               <MapPin className="h-3 w-3 shrink-0" aria-hidden="true" />
-              {card.location}
+              <span className="truncate">{card.location}</span>
             </p>
           )}
         </div>

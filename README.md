@@ -1,8 +1,82 @@
-# ApplyTrack AI
+<div align="center">
 
-**One intelligent workspace for every career opportunity.**
+<img src="docs/assets/banner.svg" alt="ApplyTrack AI: one intelligent workspace for every career opportunity" width="100%" />
 
-ApplyTrack AI is a job application tracker. It helps you record each role you apply for, move it through the hiring stages, schedule and follow up on interviews, and see clear numbers about how your search is going. Every number comes from your own records. The app contains no sample data.
+<br />
+
+[![CI](https://github.com/upendra8690/applytrack-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/upendra8690/applytrack-ai/actions/workflows/ci.yml)
+[![CodeQL](https://github.com/upendra8690/applytrack-ai/actions/workflows/codeql.yml/badge.svg)](https://github.com/upendra8690/applytrack-ai/actions/workflows/codeql.yml)
+[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-6366f1.svg)](CONTRIBUTING.md)
+
+![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white&labelColor=20232a)
+![Vite 8](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
+![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
+![Node.js 22+](https://img.shields.io/badge/Node.js-22+-5FA04E?logo=nodedotjs&logoColor=white)
+![Express 5](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
+![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose_9-47A248?logo=mongodb&logoColor=white)
+![Claude AI](https://img.shields.io/badge/AI-Claude-D97757?logo=anthropic&logoColor=white)
+![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8?logo=pwa&logoColor=white)
+
+**Track every application. Prepare with an AI coach. See exactly where your search stands.**
+
+[Features](#features) · [Screenshots](#screenshots) · [Quick start](#quick-start) · [Architecture](#architecture) · [API](#api-documentation) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+
+</div>
+
+---
+
+ApplyTrack AI is a full-stack job application tracker. Record each role you apply for, move it through the hiring stages on a Kanban board, schedule interviews straight into your calendar, and let an AI career coach analyse your fit, draft cover letters and prepare you for interviews. Every number on the dashboard comes from your own records. The app contains no sample data.
+
+## Highlights
+
+| | |
+|---|---|
+| ✨ **AI career assistant** | Job-fit score, tailored cover letter and interview prep for every application, powered by Claude. Results are saved, so reopening costs nothing. |
+| 📋 **Kanban board** | Drag applications between Wishlist, Applied, Assessment, Interview, Offer and Rejected. Works by keyboard and on touch screens too. |
+| 📈 **Exact analytics** | Every status change is recorded, so conversion rates and the pipeline funnel count where each role has *been*, not only where it is now. |
+| 📅 **Calendar and exports** | Add interviews to Google Calendar, Outlook or Apple Calendar (`.ics`, with reminders). Export applications to CSV. |
+| ⌨️ **Command palette** | Press <kbd>Ctrl</kbd>+<kbd>K</kbd> to jump anywhere, run an export, or open an application by name. |
+| 🔐 **Security first** | Revocable sessions, password-confirmed account changes, rate limits, strict Content-Security-Policy, data export and account deletion. |
+| 📱 **Installable PWA** | Install it on desktop or phone. Light and dark themes, responsive from 320 px up, and accessible forms and dialogs. |
+| ✅ **Tested** | 117 backend and 43 frontend tests, run in CI on every push with lint, a dependency audit and CodeQL code scanning. |
+
+## Screenshots
+
+<table>
+  <tr>
+    <td colspan="2"><img src="docs/screenshots/dashboard-dark.png" alt="Dashboard in dark mode with totals, a weekly trend chart and the pipeline by status" /><p align="center"><sub><b>Dashboard</b>: totals, trends, pipeline and exact conversion rates</sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/board.png" alt="Kanban board with one column per status" /><p align="center"><sub><b>Board</b>: drag cards between stages</sub></p></td>
+    <td width="50%"><img src="docs/screenshots/application-detail.png" alt="Application page with the AI assistant, skill match and status timeline" /><p align="center"><sub><b>Application</b>: AI assistant, skill match and status timeline</sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/applications.png" alt="Applications list with search, filters and CSV export" /><p align="center"><sub><b>Applications</b>: search, filter, sort and export</sub></p></td>
+    <td width="50%"><img src="docs/screenshots/interviews.png" alt="Interviews list with add-to-calendar" /><p align="center"><sub><b>Interviews</b>: outcomes, prep notes and calendar export</sub></p></td>
+  </tr>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/dashboard-light.png" alt="Dashboard in light mode" /><p align="center"><sub><b>Light theme</b>: follows your system until you choose</sub></p></td>
+    <td width="50%"><img src="docs/screenshots/profile-security.png" alt="Profile page with the security and privacy panel" /><p align="center"><sub><b>Security and privacy</b>: password, sessions, data export, account deletion</sub></p></td>
+  </tr>
+</table>
+
+<sub>Screenshots are from a local demo account with fictional companies. The AI panel is shown switched off, as it is when the server has no API key.</sub>
+
+## Quick start
+
+```bash
+git clone https://github.com/upendra8690/applytrack-ai.git
+cd applytrack-ai
+
+# API: set MONGODB_URI and JWT_SECRET in server/.env (ANTHROPIC_API_KEY is optional)
+cd server && npm install && cp .env.example .env && npm run dev
+
+# Web app, in a second terminal
+cd client && npm install && cp .env.example .env && npm run dev
+```
+
+Open <http://localhost:5173> and create an account. Step-by-step Windows instructions, and fixes for common setup problems, are in [Installation](#installation).
 
 ## Contents
 
@@ -14,13 +88,14 @@ ApplyTrack AI is a job application tracker. It helps you record each role you ap
 - [Installation](#installation)
 - [Environment variables](#environment-variables)
 - [API documentation](#api-documentation)
-- [Screenshots and demo](#screenshots-and-demo)
+- [Live demo](#live-demo)
 - [Testing](#testing)
 - [Code0 development documentation](#code0-development-documentation)
 - [AI assistance](#ai-assistance)
 - [Deployment](#deployment)
 - [Known limitations](#known-limitations)
 - [Future improvements](#future-improvements)
+- [Contributing and security](#contributing-and-security)
 - [License](#license)
 
 ## Problem statement
@@ -114,23 +189,33 @@ Results are saved, so opening the application again costs nothing. Generating ag
 | Backend | bcrypt (password hashing) | 6.0.0 |
 | Backend | express-validator | 7.3.2 |
 | Backend | helmet, cors, express-rate-limit, dotenv | 9.0.0, 2.8.6, 8.7.6, 18.0.10 |
+| Backend | Anthropic TypeScript SDK (`@anthropic-ai/sdk`) for the AI assistant | 1.20.0 |
+| Backend | Zod (schemas for structured AI output) | 4.6.7 |
 | Database | MongoDB Atlas | Cloud service |
 | Testing | Node's built-in test runner with supertest (server) | 7.3.2 for supertest |
 | Testing | Vitest with Testing Library (client) | 5.1.2 for Vitest |
+| CI and security | GitHub Actions, CodeQL, npm audit, Dependabot | |
 
 The version numbers are the ones installed in this repository. They were checked on 13 December 2026.
 
 ## Architecture
 
-```
-Browser
-  |  React app (client/): pages, components, and a service layer built on Axios
-  |  HTTPS, JSON, and the header: Authorization: Bearer <token>
-  v
-Express REST API (server/)
-  |  route  ->  auth middleware  ->  validator  ->  controller  ->  Mongoose model
-  v
-MongoDB Atlas (collections: users, jobapplications, interviews)
+```mermaid
+flowchart LR
+    subgraph Client["client/ · React 19 + Vite + Tailwind CSS 4"]
+        UI["Pages and components"] --> SVC["Service layer (Axios)"]
+    end
+
+    subgraph Server["server/ · Express 5 REST API"]
+        RL["Rate limits, Helmet, CORS"] --> AUTH["Auth: JWT, revocation, session version"]
+        AUTH --> VAL["Validators"]
+        VAL --> CTRL["Controllers"]
+    end
+
+    USER(["Browser or installed PWA"]) --> UI
+    SVC -- "HTTPS, JSON, Bearer token" --> RL
+    CTRL --> DB[("MongoDB: users, jobapplications, interviews, aiinsights, revokedtokens")]
+    CTRL -. "optional, structured JSON" .-> AI[["Claude API"]]
 ```
 
 In plain English, here is how one request moves through the server:
@@ -439,11 +524,9 @@ Every error has the same shape:
 | 500 | Unexpected server error. The message is generic, and the details are written to the server log only. |
 | 503 | Database not connected |
 
-## Screenshots and demo
+## Live demo
 
-**Screenshots: not added yet.** After you run the app, save screenshots of the sign-in page, the dashboard in light and dark mode, the applications list, an application with its skill match, the interviews page and the profile page in `docs/screenshots/`. Then add them here, for example `![Dashboard](docs/screenshots/dashboard.png)`.
-
-**Live demo: not deployed yet.** Add the frontend and backend links here after the deployment checks in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) pass. The free hosting plan may pause the backend when it is idle, so the first request can take up to about a minute.
+**Not deployed yet.** Add the frontend and backend links here after the deployment checks in [docs/DEPLOYMENT.md](docs/DEPLOYMENT.md) pass. The free hosting plan may pause the backend when it is idle, so the first request can take up to about a minute.
 
 ## Testing
 
@@ -511,6 +594,10 @@ The planned hosting is Vercel for the frontend, Render for the backend and Mongo
 - A MongoDB text index for search, and a transaction when an application is deleted.
 - End-to-end browser tests, for example with Playwright.
 - Pagination for the interview list and a searchable application picker in the interview form.
+
+## Contributing and security
+
+Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the workflow and checks, and use the issue templates for bugs and ideas. Please report security problems privately as described in [SECURITY.md](SECURITY.md), not in a public issue.
 
 ## License
 
