@@ -1,8 +1,9 @@
 import { useEffect, useState } from 'react';
 import { NavLink, Outlet } from 'react-router';
-import { Briefcase, CalendarClock, KanbanSquare, LayoutDashboard, LogOut, Menu, Search, UserRound, X } from 'lucide-react';
+import { Bot, Briefcase, CalendarClock, KanbanSquare, LayoutDashboard, LogOut, Menu, Search, UserRound, X } from 'lucide-react';
 import Button from '../components/Button.jsx';
 import CommandPalette from '../components/CommandPalette.jsx';
+import CopilotPanel from '../components/CopilotPanel.jsx';
 import Logo from '../components/Logo.jsx';
 import ThemeToggle from '../components/ThemeToggle.jsx';
 import { useAuth } from '../hooks/useAuth.js';
@@ -88,6 +89,7 @@ function SidebarBody({ onNavigate, onSignOut, onSearch }) {
 export default function AppLayout() {
   const [navOpen, setNavOpen] = useState(false);
   const [paletteOpen, setPaletteOpen] = useState(false);
+  const [copilotOpen, setCopilotOpen] = useState(false);
 
   // Ctrl+K (Cmd+K on a Mac) opens the command palette from anywhere in the app.
   useEffect(() => {
@@ -178,7 +180,24 @@ export default function AppLayout() {
         </div>
       </header>
 
-      <CommandPalette open={paletteOpen} onClose={() => setPaletteOpen(false)} />
+      <CommandPalette
+        open={paletteOpen}
+        onClose={() => setPaletteOpen(false)}
+        onOpenCopilot={() => setCopilotOpen(true)}
+      />
+
+      {!copilotOpen && (
+        <button
+          type="button"
+          onClick={() => setCopilotOpen(true)}
+          aria-label="Open the AI copilot"
+          className="group fixed right-5 bottom-5 z-40 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-brand-600 to-violet-600 px-4 py-3 text-sm font-semibold text-white shadow-lg shadow-brand-600/30 transition hover:-translate-y-0.5 hover:shadow-xl focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-500/40 motion-reduce:transition-none"
+        >
+          <Bot className="h-5 w-5" aria-hidden="true" />
+          <span className="hidden sm:inline">Copilot</span>
+        </button>
+      )}
+      <CopilotPanel open={copilotOpen} onClose={() => setCopilotOpen(false)} />
 
       <main id="main-content" className="px-4 py-8 sm:px-6 lg:ml-64 lg:px-10 lg:py-10">
         <div className="mx-auto max-w-6xl animate-fade-up motion-reduce:animate-none">

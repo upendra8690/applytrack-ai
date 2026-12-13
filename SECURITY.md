@@ -27,6 +27,7 @@ Security fixes go into the latest release on the `main` branch.
 | Input | Every body, query and id is validated. Regex search input is escaped. Bodies are limited to 100 kB. CSV exports neutralise spreadsheet formulas. |
 | Browser | Strict Content-Security-Policy (no inline or third-party scripts), HSTS, `X-Frame-Options: DENY`, `nosniff` and a restrictive Permissions-Policy on the frontend; Helmet headers and a single allowed CORS origin on the API. |
 | AI | The Claude API key stays on the server. Job text is passed to the model as data, not instructions, and answers are checked against a schema. |
+| AI agents | The copilot's tools can only read the signed-in user's records, and it cannot write: changes come back as proposals that the user confirms, and a confirmed change goes through the normal validated API. Job pages for the import agent are fetched by Anthropic's web-fetch tool, never by this server, so a pasted link cannot reach internal addresses (no SSRF). Replies are rendered as text, never as HTML. |
 | Privacy | Users can download all of their data and delete their account. |
 | Supply chain | `npm audit` and CodeQL code scanning run in CI; Dependabot opens weekly dependency updates. |
 

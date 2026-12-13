@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useState } from 'react';
+import { onDataChanged } from '../utils/dataEvents.js';
 
 // Runs "loader" when the screen opens and again whenever one of "deps" changes.
 // An answer that arrives after a newer request has started is ignored, so the screen never shows stale results.
@@ -27,6 +28,9 @@ export function useAsync(loader, deps = []) {
     setState((current) => ({ ...current, status: 'loading' }));
     setVersion((value) => value + 1);
   }, []);
+
+  // Reload quietly (keeping what is on screen) when records change elsewhere, such as through the copilot.
+  useEffect(() => onDataChanged(() => setVersion((value) => value + 1)), []);
 
   return { data: state.data, error: state.error, loading: state.status === 'loading', reload };
 }

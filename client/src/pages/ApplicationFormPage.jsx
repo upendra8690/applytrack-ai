@@ -1,6 +1,8 @@
+import { useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router';
 import ApplicationForm from '../components/ApplicationForm.jsx';
 import ErrorBanner from '../components/ErrorBanner.jsx';
+import ImportJobCard from '../components/ImportJobCard.jsx';
 import PageHeader from '../components/PageHeader.jsx';
 import SkillMatchPanel from '../components/SkillMatchPanel.jsx';
 import AiAssistantPanel from '../components/AiAssistantPanel.jsx';
@@ -18,6 +20,8 @@ export default function ApplicationFormPage() {
   usePageTitle(isEdit ? 'Edit application' : 'New application');
   const navigate = useNavigate();
   const toast = useToast();
+  // Fields filled in by the import agent. Each import remounts the form with the new values.
+  const [imported, setImported] = useState({ count: 0, values: null });
   const existing = useAsync(() => (id ? getApplication(id) : Promise.resolve(null)), [id]);
 
   // Throws on failure, so the form can show the problem next to the right field.
@@ -78,11 +82,20 @@ export default function ApplicationFormPage() {
         }
       />
 
+      {!isEdit && (
+        <ImportJobCard
+          onImported={(fields) => {
+            setImported((current) => ({ count: current.count + 1, values: applicationToFormValues(fields) }));
+            toast.success(`Imported ${fields.jobTitle} at ${fields.companyName}. Check the details, then save.`);
+          }}
+        />
+      )}
+
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_22rem] xl:grid-cols-[minmax(0,1fr)_26rem]">
         <div className="card p-6 sm:p-8">
           <ApplicationForm
-            key={application?.id ?? 'new'}
-            initialValues={application ? applicationToFormValues(application) : EMPTY_APPLICATION_FORM}
+            key={application?.id ?? `new-${imported.count}`}
+            initialValues={application ? applicationToFormValues(application) : (imported.values ?? EMPTY_APPLICATION_FORM)}
             submitLabel={isEdit ? 'Save changes' : 'Add application'}
             onSubmit={save}
             onCancel={() => navigate('/applications')}

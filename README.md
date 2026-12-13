@@ -2,11 +2,11 @@
 
 <img src="docs/assets/banner.svg" alt="ApplyTrack AI: one intelligent workspace for every career opportunity" width="100%" />
 
-<a href="#-quick-start"><img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=22&duration=2800&pause=900&color=A5B4FC&center=true&vCenter=true&width=760&height=40&lines=Track+every+application+in+one+place;AI+job+fit%2C+cover+letters+and+interview+prep;Kanban+board+%E2%80%A2+exact+analytics+%E2%80%A2+calendar+sync;Secure+by+default.+Installable+anywhere." alt="Track every application. AI job fit, cover letters and interview prep. Kanban board, exact analytics, calendar sync. Secure by default." /></a>
+<a href="#-quick-start"><img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=22&duration=2800&pause=900&color=A5B4FC&center=true&vCenter=true&width=760&height=40&lines=Track+every+application+in+one+place;Paste+a+job+link.+AI+fills+in+the+rest.;Ask+the+copilot+what+to+do+next;AI+job+fit%2C+cover+letters+and+interview+prep;Kanban+board+%E2%80%A2+exact+analytics+%E2%80%A2+calendar+sync;Secure+by+default.+Installable+anywhere." alt="Track every application. AI job fit, cover letters and interview prep. Kanban board, exact analytics, calendar sync. Secure by default." /></a>
 
 [![CI](https://img.shields.io/github/actions/workflow/status/upendra8690/applytrack-ai/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/upendra8690/applytrack-ai/actions/workflows/ci.yml)
 [![CodeQL](https://img.shields.io/github/actions/workflow/status/upendra8690/applytrack-ai/codeql.yml?branch=main&style=for-the-badge&logo=github&label=CodeQL)](https://github.com/upendra8690/applytrack-ai/actions/workflows/codeql.yml)
-[![Tests](https://img.shields.io/badge/tests-160_passing-22c55e?style=for-the-badge&logo=checkmarx&logoColor=white)](#testing)
+[![Tests](https://img.shields.io/badge/tests-179_passing-22c55e?style=for-the-badge&logo=checkmarx&logoColor=white)](#testing)
 [![License: MIT](https://img.shields.io/badge/license-MIT-6366f1?style=for-the-badge)](LICENSE)
 
 [![Stars](https://img.shields.io/github/stars/upendra8690/applytrack-ai?style=flat-square&logo=github&color=fbbf24)](https://github.com/upendra8690/applytrack-ai/stargazers)
@@ -34,8 +34,8 @@
 <br />
 
 > [!TIP]
-> **Track every application. Prepare with an AI coach. See exactly where your search stands.**
-> ApplyTrack AI is a full-stack job tracker: move roles across a Kanban board, sync interviews to your calendar, and let a Claude-powered coach score your fit, draft cover letters and prep you for interviews. Every number comes from your own records; the app ships with no sample data.
+> **Track every application. Let AI agents do the busywork. See exactly where your search stands.**
+> ApplyTrack AI is a full-stack job tracker: paste a job link and an AI agent fills in the application, ask the copilot what to do next, move roles across a Kanban board, sync interviews to your calendar, and get fit scores, cover letters and interview prep from Claude. Every number comes from your own records; the app ships with no sample data.
 
 ## 🎬 Product tour
 
@@ -50,8 +50,8 @@
 <table>
   <tr>
     <td width="50%" valign="top">
-      <h3>🤖 AI career coach</h3>
-      Job-fit score with strengths, gaps and next steps, a tailored cover letter, and interview prep with likely questions. Powered by Claude with schema-checked answers; results are saved, so reopening costs nothing.
+      <h3>🤖 AI agents, powered by Claude</h3>
+      <b>Job import agent:</b> paste a job link and it fills in the whole application. <b>Copilot:</b> ask "what should I follow up on?" and it reads your records and proposes moves and interviews you confirm with one click. Plus fit scores, cover letters and interview prep.
     </td>
     <td width="50%" valign="top">
       <h3>📋 Kanban board</h3>
@@ -204,7 +204,12 @@ On each application, it reads the job details and your profile (name, education,
 - **Cover letter:** a tailored draft, with optional notes on what to emphasise. It uses only facts from your profile and marks missing details as `[placeholders]`. One click copies it.
 - **Interview prep:** likely questions with why they are asked and how to answer, questions to ask the interviewer, and what to research.
 
-Results are saved, so opening the application again costs nothing. Generating again replaces the saved result. Each user can make 20 AI requests per hour by default (`AI_RATE_LIMIT_MAX`). Answers are structured JSON checked against a schema, and if a safety check declines a request, the API retries on a fallback model in the same call.
+Results are saved, so opening the application again costs nothing.
+
+**AI agents** (same API key):
+
+- **Job import agent.** On the New application page, paste a job link (or the posting text) and press **Import**. Claude reads the page with Anthropic's web-fetch tool and fills in company, title, location, type, description, salary and recruiter. Nothing is saved until you review the form and press save. The page is fetched on Anthropic's side, never by your server, so a pasted link cannot make the server reach internal addresses. Sites that need a sign-in, such as LinkedIn, cannot be read; paste the text instead.
+- **Job-search copilot.** The **Copilot** button (or <kbd>Ctrl</kbd>+<kbd>K</kbd> → "Ask the AI copilot") opens a chat that can read your own applications, interviews and pipeline numbers: "What should I follow up on this week?", "Which applications have gone quiet?", "Move Lumen to Interview and schedule a technical round Tuesday at 3 pm". It never changes anything by itself. Each suggested change appears as a card with **Confirm** and **Dismiss**, and only a confirmed change is made, through the normal validated API. Dates are worked out in your own time zone. The conversation lives in your browser tab and is not stored on the server. Generating again replaces the saved result. Each user can make 20 AI requests per hour by default (`AI_RATE_LIMIT_MAX`); insights, imports and copilot messages share that limit. Answers are structured JSON checked against a schema, and if a safety check declines a request, the API retries on a fallback model in the same call.
 
 ### Interviews
 
@@ -532,6 +537,8 @@ Responses also include `statusHistory`: a list of `{"status", "changedAt"}`, old
 |---|---|---|---|---|
 | GET | `/api/ai/status` | Yes | none | `200 {"enabled", "model"}`. `enabled` is false when the server has no `ANTHROPIC_API_KEY`. |
 | GET | `/api/applications/:id/ai` | Yes | none | `200 {"data": {"fit"?, "cover-letter"?, "interview-prep"?}}`, the saved result of each tool that has been run |
+| POST | `/api/ai/import-job` | Yes | Exactly one of `url` (http or https link) or `text` (40 to 20,000 characters) | `200 {"application"}` with form fields (`companyName`, `jobTitle`, `location`, `employmentType`, `jobDescription`, `jobUrl`, `salary`, `recruiter`). Nothing is saved. `422` when the page cannot be read or is not a job posting. |
+| POST | `/api/ai/copilot` | Yes | `messages`: 1 to 20 turns of `{"role": "user" \| "assistant", "content"}` (up to 4,000 characters each, 24,000 in total), starting and ending with the user; optional `timeZone` | `200 {"reply", "proposals"}`. Each proposal is `update_status` or `schedule_interview` with the application, the change and a reason. Proposals are not applied; the client applies a confirmed one through the normal endpoints. |
 | POST | `/api/applications/:id/ai/:tool` | Yes | `tool` is `fit`, `cover-letter` or `interview-prep`. Optional body: `instructions` (up to 500 characters) | `201` with `{"tool", "model", "result", "updatedAt"}`. `503` when AI is off, `429` over the hourly limit, `422` when the AI declines, `502` when the AI service fails. |
 
 Result shapes: `fit` is `{"score", "verdict", "strengths", "gaps", "suggestions", "keywordsToAdd"}`; `cover-letter` is `{"subject", "body"}`; `interview-prep` is `{"questions": [{"question", "category", "whyTheyAsk", "answerTips"}], "questionsToAsk", "researchTopics"}`.
@@ -613,7 +620,7 @@ npm test
 npm run build
 ```
 
-Current status (13 December 2026): all 117 backend tests pass, including the database tests, run against a local MongoDB 8.3 test database. All 43 frontend tests pass, and the frontend lint and build pass. The AI tests use a stand-in for the Claude client, so they check the request and the handling of answers without calling the real API. The GitHub Actions workflow in `.github/workflows/ci.yml` runs all of these on every push to `main` and every pull request. Earlier results are recorded in `docs/TESTING.md`.
+Current status (13 December 2026): all 129 backend tests pass, including the database tests, run against a local MongoDB 8.3 test database. All 50 frontend tests pass, and the frontend lint and build pass. The AI tests use a stand-in for the Claude client, so they check the request and the handling of answers without calling the real API. The GitHub Actions workflow in `.github/workflows/ci.yml` runs all of these on every push to `main` and every pull request. Earlier results are recorded in `docs/TESTING.md`.
 
 ## Code0 development documentation
 
@@ -630,6 +637,7 @@ The planned hosting is Vercel for the frontend, Render for the backend and Mongo
 ## Known limitations
 
 - **Skill match is keyword matching.** It counts how many of your profile skills appear as whole words in the job title or description. For an analysis that understands meaning, use the AI assistant's Job fit tool.
+- **The copilot and the import agent also send data to Anthropic.** A copilot message sends the conversation plus the records the copilot reads to answer it (applications, interviews and pipeline numbers). An import sends the link or the pasted text. Each copilot message can take several model calls, so it costs more than a single insight. The copilot's conversation is kept only in the browser tab.
 - **The AI assistant sends data to Anthropic and costs money.** When you run an AI tool, the job details and your name, education, skills and preferred roles are sent to the Claude API, and the request is billed to the server's API key. AI answers can be wrong. It does not read your resume, which is only a link.
 - **The board shows the 100 most recent applications.** Older ones stay in the Applications list.
 - **Status history starts with this version.** For an application saved earlier, the first change records its old status, dated from its applied date (or creation date), so earlier intermediate stages are not known.
@@ -669,6 +677,7 @@ This project is released under the MIT License. See [LICENSE](LICENSE).
 
 - [x] Applications, interviews, profile and dashboard
 - [x] AI career coach: job fit, cover letter, interview prep
+- [x] AI agents: job import from a link, and a job-search copilot with confirm-before-change
 - [x] Status history, exact conversion rates and pipeline funnel
 - [x] Kanban board, CSV export and calendar export
 - [x] Command palette and installable PWA

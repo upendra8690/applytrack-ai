@@ -34,3 +34,19 @@ export async function generateInsight(req, res) {
   );
   res.status(201).json(insight);
 }
+
+// Reads a job posting from a link or pasted text and returns application fields for the form.
+// Nothing is saved: the user reviews the fields and saves them through the normal form.
+export async function importJob(req, res) {
+  const url = req.body.url?.trim() || undefined;
+  const text = req.body.text?.trim() || undefined;
+  res.json(await assistantOf(req).importJob({ url, text }));
+}
+
+// One copilot turn. The conversation is kept by the client and sent each time as plain text.
+// The reply may include proposals, which the user confirms in the app before anything changes.
+export async function copilot(req, res) {
+  const { messages, timeZone } = req.body;
+  const result = await assistantOf(req).copilot({ ownerId: req.user.id, messages, timeZone });
+  res.json(result);
+}

@@ -2,12 +2,14 @@ import Anthropic from '@anthropic-ai/sdk';
 import { betaZodOutputFormat } from '@anthropic-ai/sdk/helpers/beta/zod';
 import { z } from 'zod';
 import { AppError } from './AppError.js';
+import { importJobPosting, runCopilot } from './aiAgents.js';
+import { DEFAULT_AI_MODEL, FALLBACK_PARAMS, NOT_CONFIGURED, toAppError } from './aiShared.js';
 
 // The AI career assistant. It sends one application and the user's profile to Claude and gets back
 // structured JSON, checked against a schema. It is switched on only when ANTHROPIC_API_KEY is set.
 // Privacy: the job details and the profile fields below leave this server when a user asks for an insight.
 
-export const DEFAULT_AI_MODEL = 'claude-opus-5-5';
+export { DEFAULT_AI_MODEL };
 
 const SYSTEM_PROMPT = `You are a career coach inside ApplyTrack AI, a job application tracker.
 You help one job seeker with one application at a time. You are honest and specific: you name real strengths
@@ -108,7 +110,7 @@ export function createAiAssistant({ apiKey, model = DEFAULT_AI_MODEL, client } =
   const anthropic = client ?? (apiKey ? new Anthropic({ apiKey, timeout: 120_000, maxRetries: 1 }) : null);
 
   async function run(tool, context) {
-    if (!anthropic) throw new AppError(503, 'AI features are not set up on this server. Add ANTHROPIC_API_KEY to enable them.');
+    if (!anthropic) throw new AppError(503, NOT_CONFIGURED);
     const definition = TOOLS[tool];
     if (!definition) throw new AppError(400, 'Unknown AI tool');
 
@@ -117,9 +119,7 @@ export function createAiAssistant({ apiKey, model = DEFAULT_AI_MODEL, client } =
       response = await anthropic.beta.messages.parse({
         model,
         max_tokens: 16000,
-        // If a safety classifier declines, the API retries on a suitable fallback model in the same call.
-        betas: ['server-side-fallback-2026-07-01'],
-        fallbacks: 'default',
+        ...FALLBACK_PARAMS,
         output_config: { effort: 'medium', format: betaZodOutputFormat(definition.schema) },
         system: SYSTEM_PROMPT,
         messages: [{ role: 'user', content: buildPrompt(tool, context) }],
@@ -137,25 +137,17 @@ export function createAiAssistant({ apiKey, model = DEFAULT_AI_MODEL, client } =
     return { model: response.model ?? model, result: definition.clean(response.parsed_output) };
   }
 
-  return { enabled, model, run };
-}
+  function requireClient() {
+    if (!anthropic) throw new AppError(503, NOT_CONFIGURED);
+    return anthropic;
+  }
 
-// Most specific first. Details are logged on the server; the client gets a short, safe message.
-function toAppError(error) {
-  if (error instanceof AppError) return error;
-  if (error instanceof Anthropic.AuthenticationError || error instanceof Anthropic.PermissionDeniedError) {
-    console.error('[ai] the Anthropic API key was rejected:', error.message);
-    return new AppError(503, 'AI features are misconfigured on this server. Please tell the administrator.');
-  }
-  if (error instanceof Anthropic.RateLimitError) {
-    return new AppError(429, 'The AI service is busy. Please wait a minute and try again.');
-  }
-  if (error instanceof Anthropic.APIConnectionError) {
-    return new AppError(502, 'The AI service could not be reached. Please try again.');
-  }
-  if (error instanceof Anthropic.APIError) {
-    console.error(`[ai] API error ${error.status}:`, error.message);
-    return new AppError(502, 'The AI service returned an error. Please try again.');
-  }
-  return error;
+  return {
+    enabled,
+    model,
+    run,
+    // Agents. Each takes plain inputs and returns plain results; see aiAgents.js.
+    importJob: (input) => importJobPosting(requireClient(), model, input),
+    copilot: (input) => runCopilot(requireClient(), model, input),
+  };
 }

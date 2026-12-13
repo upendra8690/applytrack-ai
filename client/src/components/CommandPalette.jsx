@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useNavigate } from 'react-router';
 import {
+  Bot,
   Briefcase,
   CalendarClock,
   CalendarPlus,
@@ -24,7 +25,7 @@ import { matchesQuery } from '../utils/search.js';
 import StatusBadge from './StatusBadge.jsx';
 
 // Opens with Ctrl+K (Cmd+K on a Mac). Type to jump to a page, run an action, or open an application.
-export default function CommandPalette({ open, onClose }) {
+export default function CommandPalette({ open, onClose, onOpenCopilot }) {
   const navigate = useNavigate();
   const toast = useToast();
   const { toggleTheme } = useTheme();
@@ -53,8 +54,9 @@ export default function CommandPalette({ open, onClose }) {
       { id: 'csv', label: 'Export applications to CSV', icon: FileSpreadsheet, run: () => runExport(exportApplicationsCsv, 'CSV file') },
       { id: 'ics', label: 'Add interviews to my calendar (.ics)', icon: CalendarPlus, run: () => runExport(exportInterviewCalendar, 'calendar file') },
       { id: 'theme', label: 'Toggle dark mode', icon: Moon, run: toggleTheme },
+      ...(onOpenCopilot ? [{ id: 'copilot', label: 'Ask the AI copilot', icon: Bot, run: onOpenCopilot }] : []),
     ];
-  }, [navigate, toast, toggleTheme]);
+  }, [navigate, toast, toggleTheme, onOpenCopilot]);
 
   useEffect(() => {
     if (!open) return;

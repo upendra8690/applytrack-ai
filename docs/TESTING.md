@@ -105,6 +105,8 @@ Run the app locally, then tick each item that you have checked yourself.
 - [ ] Change your email. The form asks for your current password.
 - [ ] Download my data. The JSON file holds your applications and interviews and no password.
 - [ ] Delete a test account. It asks for the password, then signs you out, and the account can no longer sign in.
+- [ ] With an API key: on New application, import a job from a public careers-page link and from pasted text. The form fills in, and nothing is saved until you press save.
+- [ ] With an API key: open the copilot, ask "What should I follow up on this week?", then ask it to move an application. A proposal card appears; the status changes only after you press Confirm, and the board shows the change.
 
 ## 4a. Automated results recorded on 13 December 2026
 
@@ -112,12 +114,12 @@ Run on Windows 11 with Node.js 26.13.1, against a local MongoDB 8.3 test databas
 
 | Check | Result |
 |---|---|
-| Backend `npm test` with `TEST_MONGODB_URI` set (unit and database tests) | 117 passed, 0 failed |
+| Backend `npm test` with `TEST_MONGODB_URI` set (unit and database tests) | 129 passed, 0 failed |
 | Frontend `npm run lint` | No problems |
-| Frontend `npm test` | 43 passed, 0 failed |
+| Frontend `npm test` | 50 passed, 0 failed |
 | Frontend `npm run build` | Built successfully |
 
-The AI tests use a stand-in for the Claude client. No real AI request was made, so the AI answers themselves were not checked.
+The AI tests use a stand-in for the Claude client, including the job import agent and the copilot. The copilot's read and propose tools were tested against the real test database. No real AI request was made, so the AI answers themselves were not checked.
 
 The production build was also loaded in headless Microsoft Edge with the strict Content-Security-Policy applied (`npm run preview`). The sign-in page, the dashboard, the board, an application page and the profile page all rendered, with no policy violations or script errors logged. `npm audit` reported 0 vulnerabilities in both packages.
 
