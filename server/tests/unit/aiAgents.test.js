@@ -49,7 +49,7 @@ describe('job import agent', () => {
     assert.equal(tool(params, 'submit_job').strict, true);
     assert.equal(params.output_config.effort, 'low');
     assert.equal(params.fallbacks, 'default');
-    assert.match(params.messages[0].content, /https:\/\/jobs\.example\.com\/42/);
+    assert.ok(params.messages[0].content.endsWith('\n\nhttps://jobs.example.com/42'), 'the link is passed to the model');
 
     assert.equal(application.companyName, 'Lumen Analytics');
     assert.equal(application.jobUrl, 'https://jobs.example.com/42');

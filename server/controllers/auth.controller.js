@@ -16,9 +16,13 @@ export function sessionFor(user, config) {
   };
 }
 
+// The validators already allow only a plain email string. "$eq" makes the query safe on its own too:
+// even an object such as {"$ne": null} would be compared literally, never run as an operator.
+const byEmail = (email) => ({ email: { $eq: String(email) } });
+
 export async function register(req, res) {
   const { name, email, password } = req.body;
-  if (await User.exists({ email })) {
+  if (await User.exists(byEmail(email))) {
     throw new AppError(409, 'An account with this email already exists');
   }
   const user = await User.create({ name, email, password: await hashPassword(password) });
@@ -27,7 +31,7 @@ export async function register(req, res) {
 
 export async function login(req, res) {
   const { email, password } = req.body;
-  const user = await User.findOne({ email }).select('+password +tokenVersion');
+  const user = await User.findOne(byEmail(email)).select('+password +tokenVersion');
   const matches = await comparePassword(password, user ? user.password : await timingHash());
   if (!user || !matches) {
     throw new AppError(401, 'Invalid email or password');
