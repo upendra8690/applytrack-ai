@@ -1,0 +1,18 @@
+# Opens pull requests to keep dependencies up to date, including security fixes.
+# Each pull request runs the CI workflow, so an update that breaks a test is caught before it is merged.
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /server
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+  - package-ecosystem: npm
+    directory: /client
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
