@@ -2,83 +2,142 @@
 
 <img src="docs/assets/banner.svg" alt="ApplyTrack AI: one intelligent workspace for every career opportunity" width="100%" />
 
-<br />
+<a href="#-quick-start"><img src="https://readme-typing-svg.demolab.com?font=Inter&weight=600&size=22&duration=2800&pause=900&color=A5B4FC&center=true&vCenter=true&width=760&height=40&lines=Track+every+application+in+one+place;AI+job+fit%2C+cover+letters+and+interview+prep;Kanban+board+%E2%80%A2+exact+analytics+%E2%80%A2+calendar+sync;Secure+by+default.+Installable+anywhere." alt="Track every application. AI job fit, cover letters and interview prep. Kanban board, exact analytics, calendar sync. Secure by default." /></a>
 
-[![CI](https://github.com/upendra8690/applytrack-ai/actions/workflows/ci.yml/badge.svg)](https://github.com/upendra8690/applytrack-ai/actions/workflows/ci.yml)
-[![CodeQL](https://github.com/upendra8690/applytrack-ai/actions/workflows/codeql.yml/badge.svg)](https://github.com/upendra8690/applytrack-ai/actions/workflows/codeql.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-22c55e.svg)](LICENSE)
-[![PRs welcome](https://img.shields.io/badge/PRs-welcome-6366f1.svg)](CONTRIBUTING.md)
+[![CI](https://img.shields.io/github/actions/workflow/status/upendra8690/applytrack-ai/ci.yml?branch=main&style=for-the-badge&logo=githubactions&logoColor=white&label=CI)](https://github.com/upendra8690/applytrack-ai/actions/workflows/ci.yml)
+[![CodeQL](https://img.shields.io/github/actions/workflow/status/upendra8690/applytrack-ai/codeql.yml?branch=main&style=for-the-badge&logo=github&label=CodeQL)](https://github.com/upendra8690/applytrack-ai/actions/workflows/codeql.yml)
+[![Tests](https://img.shields.io/badge/tests-160_passing-22c55e?style=for-the-badge&logo=checkmarx&logoColor=white)](#testing)
+[![License: MIT](https://img.shields.io/badge/license-MIT-6366f1?style=for-the-badge)](LICENSE)
 
-![React 19](https://img.shields.io/badge/React-19-61DAFB?logo=react&logoColor=white&labelColor=20232a)
-![Vite 8](https://img.shields.io/badge/Vite-8-646CFF?logo=vite&logoColor=white)
-![Tailwind CSS 4](https://img.shields.io/badge/Tailwind_CSS-4-06B6D4?logo=tailwindcss&logoColor=white)
-![Node.js 22+](https://img.shields.io/badge/Node.js-22+-5FA04E?logo=nodedotjs&logoColor=white)
-![Express 5](https://img.shields.io/badge/Express-5-000000?logo=express&logoColor=white)
-![MongoDB](https://img.shields.io/badge/MongoDB-Mongoose_9-47A248?logo=mongodb&logoColor=white)
-![Claude AI](https://img.shields.io/badge/AI-Claude-D97757?logo=anthropic&logoColor=white)
-![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8?logo=pwa&logoColor=white)
+[![Stars](https://img.shields.io/github/stars/upendra8690/applytrack-ai?style=flat-square&logo=github&color=fbbf24)](https://github.com/upendra8690/applytrack-ai/stargazers)
+[![Forks](https://img.shields.io/github/forks/upendra8690/applytrack-ai?style=flat-square&logo=github&color=60a5fa)](https://github.com/upendra8690/applytrack-ai/network/members)
+[![Last commit](https://img.shields.io/github/last-commit/upendra8690/applytrack-ai?style=flat-square&color=a78bfa)](https://github.com/upendra8690/applytrack-ai/commits/main)
+[![Issues](https://img.shields.io/github/issues/upendra8690/applytrack-ai?style=flat-square&color=f472b6)](https://github.com/upendra8690/applytrack-ai/issues)
+[![PRs welcome](https://img.shields.io/badge/PRs-welcome-34d399?style=flat-square)](CONTRIBUTING.md)
 
-**Track every application. Prepare with an AI coach. See exactly where your search stands.**
-
-[Features](#features) · [Screenshots](#screenshots) · [Quick start](#quick-start) · [Architecture](#architecture) · [API](#api-documentation) · [Security](SECURITY.md) · [Contributing](CONTRIBUTING.md)
+<h3>
+  <a href="#-highlights">✨ Highlights</a>
+  <span> · </span>
+  <a href="#-product-tour">🎬 Tour</a>
+  <span> · </span>
+  <a href="#-quick-start">🚀 Quick start</a>
+  <span> · </span>
+  <a href="#architecture">🏗️ Architecture</a>
+  <span> · </span>
+  <a href="#api-documentation">📡 API</a>
+  <span> · </span>
+  <a href="SECURITY.md">🔐 Security</a>
+</h3>
 
 </div>
 
----
+<br />
 
-ApplyTrack AI is a full-stack job application tracker. Record each role you apply for, move it through the hiring stages on a Kanban board, schedule interviews straight into your calendar, and let an AI career coach analyse your fit, draft cover letters and prepare you for interviews. Every number on the dashboard comes from your own records. The app contains no sample data.
+> [!TIP]
+> **Track every application. Prepare with an AI coach. See exactly where your search stands.**
+> ApplyTrack AI is a full-stack job tracker: move roles across a Kanban board, sync interviews to your calendar, and let a Claude-powered coach score your fit, draft cover letters and prep you for interviews. Every number comes from your own records; the app ships with no sample data.
 
-## Highlights
+## 🎬 Product tour
 
-| | |
-|---|---|
-| ✨ **AI career assistant** | Job-fit score, tailored cover letter and interview prep for every application, powered by Claude. Results are saved, so reopening costs nothing. |
-| 📋 **Kanban board** | Drag applications between Wishlist, Applied, Assessment, Interview, Offer and Rejected. Works by keyboard and on touch screens too. |
-| 📈 **Exact analytics** | Every status change is recorded, so conversion rates and the pipeline funnel count where each role has *been*, not only where it is now. |
-| 📅 **Calendar and exports** | Add interviews to Google Calendar, Outlook or Apple Calendar (`.ics`, with reminders). Export applications to CSV. |
-| ⌨️ **Command palette** | Press <kbd>Ctrl</kbd>+<kbd>K</kbd> to jump anywhere, run an export, or open an application by name. |
-| 🔐 **Security first** | Revocable sessions, password-confirmed account changes, rate limits, strict Content-Security-Policy, data export and account deletion. |
-| 📱 **Installable PWA** | Install it on desktop or phone. Light and dark themes, responsive from 320 px up, and accessible forms and dialogs. |
-| ✅ **Tested** | 117 backend and 43 frontend tests, run in CI on every push with lint, a dependency audit and CodeQL code scanning. |
+<div align="center">
+  <img src="docs/assets/demo.gif" alt="Animated tour: dashboard, board, application page, applications, interviews, light theme and security settings" width="92%" />
+  <br />
+  <sub>A loop through the real app, recorded from a local demo account with fictional companies.</sub>
+</div>
 
-## Screenshots
+## ✨ Highlights
 
 <table>
   <tr>
-    <td colspan="2"><img src="docs/screenshots/dashboard-dark.png" alt="Dashboard in dark mode with totals, a weekly trend chart and the pipeline by status" /><p align="center"><sub><b>Dashboard</b>: totals, trends, pipeline and exact conversion rates</sub></p></td>
+    <td width="50%" valign="top">
+      <h3>🤖 AI career coach</h3>
+      Job-fit score with strengths, gaps and next steps, a tailored cover letter, and interview prep with likely questions. Powered by Claude with schema-checked answers; results are saved, so reopening costs nothing.
+    </td>
+    <td width="50%" valign="top">
+      <h3>📋 Kanban board</h3>
+      Drag roles across <b>Wishlist → Applied → Assessment → Interview → Offer</b>. Optimistic updates, plus a keyboard and touch friendly "Move to" menu on every card.
+    </td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/board.png" alt="Kanban board with one column per status" /><p align="center"><sub><b>Board</b>: drag cards between stages</sub></p></td>
-    <td width="50%"><img src="docs/screenshots/application-detail.png" alt="Application page with the AI assistant, skill match and status timeline" /><p align="center"><sub><b>Application</b>: AI assistant, skill match and status timeline</sub></p></td>
+    <td valign="top">
+      <h3>📈 Exact analytics</h3>
+      Every status change is recorded, so conversion rates and the pipeline funnel count where each role has <i>been</i>, not just where it is now. Weekly and monthly trends in your own time zone.
+    </td>
+    <td valign="top">
+      <h3>📅 Calendar and exports</h3>
+      One click adds interviews to Google Calendar, Outlook or Apple Calendar (<code>.ics</code> with reminders). Export every application to CSV, safe against spreadsheet formula injection.
+    </td>
   </tr>
   <tr>
-    <td width="50%"><img src="docs/screenshots/applications.png" alt="Applications list with search, filters and CSV export" /><p align="center"><sub><b>Applications</b>: search, filter, sort and export</sub></p></td>
-    <td width="50%"><img src="docs/screenshots/interviews.png" alt="Interviews list with add-to-calendar" /><p align="center"><sub><b>Interviews</b>: outcomes, prep notes and calendar export</sub></p></td>
-  </tr>
-  <tr>
-    <td width="50%"><img src="docs/screenshots/dashboard-light.png" alt="Dashboard in light mode" /><p align="center"><sub><b>Light theme</b>: follows your system until you choose</sub></p></td>
-    <td width="50%"><img src="docs/screenshots/profile-security.png" alt="Profile page with the security and privacy panel" /><p align="center"><sub><b>Security and privacy</b>: password, sessions, data export, account deletion</sub></p></td>
+    <td valign="top">
+      <h3>🔐 Security first</h3>
+      Revocable JWT sessions, "sign out other devices", password-confirmed account changes, layered rate limits, strict CSP, one-click data export and account deletion.
+    </td>
+    <td valign="top">
+      <h3>⌨️ Power-user UX</h3>
+      <kbd>Ctrl</kbd> + <kbd>K</kbd> command palette, light and dark themes, installable PWA, responsive from phone to ultrawide, and accessible forms and dialogs.
+    </td>
   </tr>
 </table>
 
-<sub>Screenshots are from a local demo account with fictional companies. The AI panel is shown switched off, as it is when the server has no API key.</sub>
+## 🧰 Tech stack
 
-## Quick start
+<div align="center">
+
+[![Tech stack](https://skillicons.dev/icons?i=react,vite,tailwind,js,nodejs,express,mongodb,githubactions,vercel&perline=9)](#technologies)
+
+![Claude](https://img.shields.io/badge/Claude-Opus_5.5-D97757?style=for-the-badge&logo=anthropic&logoColor=white)
+![Zod](https://img.shields.io/badge/Zod-schemas-3E67B1?style=for-the-badge&logo=zod&logoColor=white)
+![JWT](https://img.shields.io/badge/JWT-revocable-000000?style=for-the-badge&logo=jsonwebtokens&logoColor=white)
+![Recharts](https://img.shields.io/badge/Recharts-3-22b5bf?style=for-the-badge)
+![PWA](https://img.shields.io/badge/PWA-installable-5A0FC8?style=for-the-badge&logo=pwa&logoColor=white)
+
+</div>
+
+## 📸 Screenshots
+
+<table>
+  <tr>
+    <td width="50%"><img src="docs/screenshots/dashboard-dark.png" alt="Dashboard in dark mode" /><p align="center"><sub><b>Dashboard</b> · totals, trends, pipeline</sub></p></td>
+    <td width="50%"><img src="docs/screenshots/dashboard-light.png" alt="Dashboard in light mode" /><p align="center"><sub><b>Light theme</b> · follows your system</sub></p></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/board.png" alt="Kanban board" /><p align="center"><sub><b>Board</b> · drag roles between stages</sub></p></td>
+    <td><img src="docs/screenshots/application-detail.png" alt="Application page with AI assistant, skill match and timeline" /><p align="center"><sub><b>Application</b> · AI coach, skill match, timeline</sub></p></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/applications.png" alt="Applications list" /><p align="center"><sub><b>Applications</b> · search, filter, export</sub></p></td>
+    <td><img src="docs/screenshots/interviews.png" alt="Interviews list" /><p align="center"><sub><b>Interviews</b> · outcomes, notes, calendar</sub></p></td>
+  </tr>
+  <tr>
+    <td><img src="docs/screenshots/profile-security.png" alt="Security and privacy settings" /><p align="center"><sub><b>Security</b> · sessions, password, your data</sub></p></td>
+    <td align="center"><img src="docs/screenshots/mobile.png" alt="Dashboard on a phone-sized screen" width="62%" /><p align="center"><sub><b>Mobile</b> · responsive and installable</sub></p></td>
+  </tr>
+</table>
+
+<sub>The AI panel appears switched off in the screenshots, as it does when the server has no API key.</sub>
+
+## 🚀 Quick start
 
 ```bash
 git clone https://github.com/upendra8690/applytrack-ai.git
 cd applytrack-ai
 
-# API: set MONGODB_URI and JWT_SECRET in server/.env (ANTHROPIC_API_KEY is optional)
+# 1 · API  (set MONGODB_URI and JWT_SECRET in server/.env; ANTHROPIC_API_KEY is optional)
 cd server && npm install && cp .env.example .env && npm run dev
 
-# Web app, in a second terminal
+# 2 · Web app  (in a second terminal)
 cd client && npm install && cp .env.example .env && npm run dev
 ```
 
-Open <http://localhost:5173> and create an account. Step-by-step Windows instructions, and fixes for common setup problems, are in [Installation](#installation).
+Then open **<http://localhost:5173>** and create an account. Windows steps and fixes for common problems are in [Installation](#installation).
 
-## Contents
+<p align="right"><a href="#readme">⬆ back to top</a></p>
+
+## 📚 Documentation
+
+<details>
+<summary><b>Table of contents</b> (click to expand)</summary>
 
 - [Problem statement](#problem-statement)
 - [Features](#features)
@@ -95,8 +154,11 @@ Open <http://localhost:5173> and create an account. Step-by-step Windows instruc
 - [Deployment](#deployment)
 - [Known limitations](#known-limitations)
 - [Future improvements](#future-improvements)
+- [Roadmap](#-roadmap)
 - [Contributing and security](#contributing-and-security)
 - [License](#license)
+
+</details>
 
 ## Problem statement
 
@@ -602,3 +664,40 @@ Contributions are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) for the workf
 ## License
 
 This project is released under the MIT License. See [LICENSE](LICENSE).
+
+## 🧭 Roadmap
+
+- [x] Applications, interviews, profile and dashboard
+- [x] AI career coach: job fit, cover letter, interview prep
+- [x] Status history, exact conversion rates and pipeline funnel
+- [x] Kanban board, CSV export and calendar export
+- [x] Command palette and installable PWA
+- [x] Revocable sessions, account security, data export and deletion
+- [x] CI with tests, lint, `npm audit` and CodeQL; Dependabot updates
+- [ ] AI reads an uploaded resume for richer fit analysis
+- [ ] Email reminders and "forgot password" via an email service
+- [ ] Live calendar subscription link
+- [ ] httpOnly cookie sessions with refresh tokens
+- [ ] End-to-end browser tests with Playwright
+
+## ⭐ Star history
+
+<a href="https://star-history.com/#upendra8690/applytrack-ai&Date">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=upendra8690/applytrack-ai&type=Date&theme=dark" />
+    <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=upendra8690/applytrack-ai&type=Date" />
+    <img alt="Star history chart" src="https://api.star-history.com/svg?repos=upendra8690/applytrack-ai&type=Date" width="70%" />
+  </picture>
+</a>
+
+---
+
+<div align="center">
+
+**If ApplyTrack AI helps your job search, give it a ⭐. It helps others find it too.**
+
+Built with ❤️ for job seekers everywhere · [Report a bug](https://github.com/upendra8690/applytrack-ai/issues/new?template=bug_report.yml) · [Request a feature](https://github.com/upendra8690/applytrack-ai/issues/new?template=feature_request.yml)
+
+<a href="#readme">⬆ Back to top</a>
+
+</div>
